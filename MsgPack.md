@@ -89,7 +89,7 @@ Because of this you might have to call serialize() or deserialize() multiple tim
 
 ## Data flow control
 
-Another nice feature is, that you can control the flow of data exactly and decide how many bytes will be processed. Just add a second parameter to the serialize() or deserialize() call.
+Another nice feature is, that you can control the flow of data exactly and decide how many bytes will be processed. Just add a additional parameter to the serialize() or deserialize() call.
 
     MsgPack::Serializer serializer(socket);
     
@@ -103,6 +103,6 @@ to seralize only 16 bytes or
     std::cout << "Processed " << deserializer.deserialize([](std::unique_ptr<MsgPack::Element> parsedElement) {
         std::cout << "Parsed: " << *parsedElement << "\n";
         return false;
-    }, 16) << " bytes\n";
+    }, true, 16) << " bytes\n";
 
 to deseralize only 16 bytes. Both methods return how many bytes they actually processed.
