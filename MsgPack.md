@@ -133,3 +133,11 @@ to seralize only 16 bytes or
     }, true, 16) << " bytes\n";
 
 to deseralize only 16 bytes. Both methods return how many bytes they actually processed.
+
+
+## Further reading
+
+More example code explaining how to transfer MsgPack over network using
+[TCP](https://github.com/Lichtso/netLink/blob/master/src/examples/tcp.cpp)
+or
+[UDP](https://github.com/Lichtso/netLink/blob/master/src/examples/udp.cpp)
