@@ -28,9 +28,9 @@ and the following serializer example:
     std::unique_ptr<MsgPack::Element> string(new MsgPack::String("Hello World!"));
     std::unique_ptr<MsgPack::Element> emptyArray(new MsgPack::Array(std::move(arrayWithoutElements)));
     
-    arrayWith3Elements.push_back(std::move(primitive));
-    arrayWith3Elements.push_back(std::move(emptyArray));
-    arrayWith3Elements.push_back(std::move(string));
+    arrayWith3Elements.emplace_back(std::move(primitive));
+    arrayWith3Elements.emplace_back(std::move(emptyArray));
+    arrayWith3Elements.emplace_back(std::move(string));
     
     std::unique_ptr<MsgPack::Element> array(new MsgPack::Array(std::move(arrayWith3Elements)));
     serializer << array;
@@ -45,9 +45,9 @@ There are two ways you can put elements into the serializer. The first one is hi
     MsgPack::Serializer serializer(socket);
     
     std::vector<std::unique_ptr<MsgPack::Element>> arrayWithoutElements, arrayWith3Elements;
-    arrayWith3Elements.push_back(MsgPack::Factory(true));
-    arrayWith3Elements.push_back(MsgPack__Factory(Array(std::move(arrayWithoutElements))));
-    arrayWith3Elements.push_back(MsgPack::Factory("Hello World!"));
+    arrayWith3Elements.emplace_back(MsgPack::Factory(true));
+    arrayWith3Elements.emplace_back(MsgPack__Factory(Array(std::move(arrayWithoutElements))));
+    arrayWith3Elements.emplace_back(MsgPack::Factory("Hello World!"));
     
     serializer << MsgPack__Factory(Array(std::move(arrayWith3Elements)));
 
